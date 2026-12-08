@@ -1,48 +1,49 @@
-# ZUDIO-SALES-ANALYSIS-ML
-Machine learning-based analysis of Zudio sales data to understand customer behavior, sales trends, and business performance.
-Zudio Sales Analysis Using Machine Learning
+# ML-Driven Insights of Zudio Sales and Store Management for Business Growth
 
-Project Overview
+## Overview
+This is an AI-assisted reconstruction of the academic project described in
+**B6 - Zudio Sales.pdf**, Chapters 8–9. It demonstrates retail sales-profit
+prediction using Linear Regression and Ridge Regression.
 
-This project focuses on analyzing Zudio retail sales data using Machine Learning techniques to understand sales trends, customer behavior, and business performance.
+**Data and provenance:** The original source files and dataset were unavailable.
+The included CSV files are newly generated fictional retail records, not actual
+Zudio data. This implementation is not the original submitted code. The metrics
+produced here apply only to the synthetic demonstration, not the original report.
 
-Objectives
+## Workflow
+1. Read retail transaction data and check missing values and duplicates.
+2. Visualize categories, security features and numeric correlations.
+3. Prepare category, store type, security features, price and quantity.
+4. Derive revenue (price × quantity).
+5. Split data into 80% training and 20% testing (random state 42).
+6. Train Linear Regression and Ridge Regression.
+7. Compare MAE, MSE, RMSE and R² on held-out data.
+8. Predict profit for separate sample transactions.
 
-- Analyze retail sales data.
-- Understand customer purchasing patterns.
-- Identify sales trends and business insights.
-- Apply Machine Learning techniques to sales analysis.
+Unlike the report's independent label encoding, this version uses a fitted
+one-hot encoding pipeline for consistent handling of categorical variables.
+The synthetic dataset uses a reduced set of report features and contains no
+personal information. Revenue is an additional derived feature.
 
-Technologies Used
+## Run locally
+With Python installed, open a terminal in the project folder:
+```bash
+pip install -r requirements.txt
+python generate_data.py
+python train.py
+```
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Scikit-learn
-- Machine Learning
+The generated CSV files are already included, so the data generation step
+is optional. Results are saved to `outputs/`, including model comparison,
+predictions and charts.
 
-Machine Learning Concepts
+## Files
+- `generate_data.py`: creates reproducible synthetic sample data.
+- `train.py`: preprocessing, visualization, training and evaluation.
+- `data/`: synthetic training and prediction CSV files.
+- `requirements.txt`: Python dependencies.
 
-- Linear Regression
-- Ridge Regression
-- Data Analysis
-- Model Evaluation
-
-Project Workflow
-
-1. Data Collection
-2. Data Preprocessing
-3. Exploratory Data Analysis
-4. Model Training
-5. Model Evaluation
-6. Result Analysis
-
-Project Status
-
-Project documentation and source code will be updated.
-
-Author
-
-Mukthesh
-B.Tech Computer Science and Engineering Graduate
+## Limitations
+This educational demonstration does not establish real-world performance or
+business findings about Zudio. Reproducing the academic results requires the
+original dataset and confirmation of its preprocessing and evaluation.
